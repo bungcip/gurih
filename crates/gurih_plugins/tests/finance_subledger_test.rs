@@ -351,7 +351,7 @@ async fn test_subledger_validation() {
 
     // --- CASE 1: Posting to AR without Party (Fail) ---
     let j1 = engine
-        .create("JournalEntry", json!({ "status": "Draft", "date": "2024-01-01" }), &ctx)
+        .create("JournalEntry", json!({ "id": "JE-1", "status": "Draft", "date": "2024-01-01" }), &ctx)
         .await
         .unwrap();
 
@@ -395,7 +395,7 @@ async fn test_subledger_validation() {
 
     // --- CASE 2: Posting to AR with Invalid Party (Fail) ---
     let j2 = engine
-        .create("JournalEntry", json!({ "status": "Draft", "date": "2024-01-01" }), &ctx)
+        .create("JournalEntry", json!({ "id": "JE-2", "status": "Draft", "date": "2024-01-01" }), &ctx)
         .await
         .unwrap();
 
@@ -439,7 +439,7 @@ async fn test_subledger_validation() {
 
     // --- CASE 3: Posting to AR with Valid Party (Success) ---
     let j3 = engine
-        .create("JournalEntry", json!({ "status": "Draft", "date": "2024-01-01" }), &ctx)
+        .create("JournalEntry", json!({ "id": "JE-3", "status": "Draft", "date": "2024-01-01" }), &ctx)
         .await
         .unwrap();
 
