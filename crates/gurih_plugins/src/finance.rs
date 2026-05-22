@@ -375,7 +375,7 @@ async fn check_valid_parties(
     let entry_id = entity_data
         .get("id")
         .and_then(|v| v.as_str())
-        .unwrap_or("Unknown");
+        .ok_or_else(|| RuntimeError::ValidationError("Transaction missing id".to_string()))?;
 
     for line in lines_to_check {
         let account_id = line
