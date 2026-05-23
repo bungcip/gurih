@@ -1,0 +1,5 @@
+Files found: 145
+Found 193 unique declarations
+
+Possible dead code:
+crates/gurih_dsl/src/diagnostics.rs: fn has_errors
