@@ -134,10 +134,12 @@ impl AuthEngine {
             }
         }
 
-        let mut filters = HashMap::new();
-        filters.insert("username".to_string(), username.to_string());
-
-        let user_opt = self.datastore.find_first(&self.user_table, filters).await?;
+        let mut user_opt = None;
+        if username.len() <= 255 {
+            let mut filters = HashMap::new();
+            filters.insert("username".to_string(), username.to_string());
+            user_opt = self.datastore.find_first(&self.user_table, filters).await?;
+        }
 
         // Determine if login is successful
         let mut stored_password_owned = self.dummy_hash.clone();
@@ -227,6 +229,9 @@ impl AuthEngine {
     }
 
     pub fn verify_token(&self, token: &str) -> Option<RuntimeContext> {
+        if token.len() > 128 {
+            return None;
+        }
         let mut sessions = self.sessions.lock().unwrap();
         if let Some(session) = sessions.get(token) {
             if Instant::now() > session.expires_at {
@@ -239,6 +244,9 @@ impl AuthEngine {
     }
 
     pub fn logout(&self, token: &str) {
+        if token.len() > 128 {
+            return;
+        }
         let mut sessions = self.sessions.lock().unwrap();
         sessions.remove(token);
     }
