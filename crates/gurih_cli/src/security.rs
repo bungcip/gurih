@@ -13,6 +13,10 @@ fn apply_common_headers(headers: &mut axum::http::HeaderMap) {
         "Referrer-Policy",
         HeaderValue::from_static("strict-origin-when-cross-origin"),
     );
+    headers.insert(
+        "Strict-Transport-Security",
+        HeaderValue::from_static("max-age=31536000; includeSubDomains"),
+    );
 }
 
 pub async fn dev_security_headers(req: Request<Body>, next: Next) -> Response {
