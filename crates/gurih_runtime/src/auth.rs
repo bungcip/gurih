@@ -284,8 +284,30 @@ impl AuthEngine {
                 // Remove bottom 10% (lowest priority to keep = highest priority to remove)
                 let target_size = (MAX_LOGIN_ATTEMPTS * 9) / 10;
                 let remove_count = attempts.len().saturating_sub(target_size).max(1);
-                for (k, _, _) in entries.iter().take(remove_count) {
-                    attempts.remove(k);
+
+                // Select entries to evict. Prioritize count < 5, but if we haven't found enough,
+                // fall back to evicting anything to ensure we respect MAX_LOGIN_ATTEMPTS.
+                let mut keys_to_remove: Vec<String> = entries
+                    .iter()
+                    .filter(|(_, c, _)| *c < 5)
+                    .take(remove_count)
+                    .map(|(k, _, _)| k.clone())
+                    .collect();
+
+                // If filtering by c < 5 didn't yield enough, forcefully take remaining from oldest
+                if keys_to_remove.len() < remove_count {
+                    let missing = remove_count - keys_to_remove.len();
+                    let extra_keys: Vec<String> = entries
+                        .iter()
+                        .filter(|(k, _, _)| !keys_to_remove.contains(k))
+                        .take(missing)
+                        .map(|(k, _, _)| k.clone())
+                        .collect();
+                    keys_to_remove.extend(extra_keys);
+                }
+
+                for k in keys_to_remove {
+                    attempts.remove(&k);
                 }
             }
         }
