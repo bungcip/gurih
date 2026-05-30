@@ -1,7 +1,7 @@
 use axum::{
     Router,
     body::Body,
-    extract::{Json, Multipart, Path, Query, State},
+    extract::{DefaultBodyLimit, Json, Multipart, Path, Query, State},
     http::{HeaderMap, Request, StatusCode},
     middleware,
     response::{Html, IntoResponse},
@@ -349,6 +349,9 @@ async fn start_server(
                 println!("⚠️  CORS enabled (Permissive)");
                 app = app.layer(CorsLayer::new().allow_origin(Any).allow_methods(Any).allow_headers(Any));
             }
+
+            // Sentinel: Limit body size to prevent memory exhaustion DoS attacks (e.g. 5MB)
+            app = app.layer(DefaultBodyLimit::max(5 * 1024 * 1024));
 
             // Sentinel: Apply Security Headers based on environment
             // Use stricter CSP in production (no 'unsafe-inline')
