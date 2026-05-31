@@ -358,6 +358,9 @@ async fn start_server(
                 app = app.layer(middleware::from_fn(security::prod_security_headers));
             }
 
+            // Sentinel: Enforce a maximum request body size to prevent memory exhaustion (DoS) attacks
+            app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024)); // 10MB
+
             let mut app = app.with_state(state);
 
             if let Some(service) = static_service {
