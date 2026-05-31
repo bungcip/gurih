@@ -1,0 +1,253 @@
+[1m[92m   Compiling[0m serde_core v1.0.228
+[1m[92m   Compiling[0m mio v1.1.1
+[1m[92m   Compiling[0m bitflags v2.10.0
+[1m[92m   Compiling[0m num-rational v0.4.2
+[1m[92m   Compiling[0m openssl v0.10.75
+[1m[92m   Compiling[0m tokio v1.49.0
+[1m[92m   Compiling[0m half v2.7.1
+[1m[92m   Compiling[0m ciborium-ll v0.2.2
+[1m[92m   Compiling[0m clap_builder v4.5.54
+[1m[92m   Compiling[0m serde v1.0.228
+[1m[92m   Compiling[0m smallvec v1.15.1
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m serde_json v1.0.149
+[1m[92m   Compiling[0m native-tls v0.2.14
+[1m[92m   Compiling[0m icu_normalizer v2.1.1
+[1m[92m   Compiling[0m idna_adapter v1.2.1
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m either v1.15.0
+[1m[92m   Compiling[0m url v2.5.8
+[1m[92m   Compiling[0m serde_urlencoded v0.7.1
+[1m[92m   Compiling[0m futures-intrusive v0.5.0
+[1m[92m   Compiling[0m tokio-stream v0.1.18
+[1m[92m   Compiling[0m sqlx-core v0.8.6
+[1m[92m   Compiling[0m chrono v0.4.43
+[1m[92m   Compiling[0m deranged v0.5.8
+[1m[92m   Compiling[0m hyper v1.8.1
+[1m[92m   Compiling[0m hyper-util v0.1.19
+[1m[92m   Compiling[0m sqlx-postgres v0.8.6
+[1m[92m   Compiling[0m sqlx-sqlite v0.8.6
+[1m[92m   Compiling[0m tokio-native-tls v0.3.1
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m tower-http v0.6.8
+[1m[92m   Compiling[0m hyper-tls v0.6.0
+[1m[92m   Compiling[0m time v0.3.47
+[1m[92m   Compiling[0m tokio-util v0.7.18
+[1m[92m   Compiling[0m attohttpc v0.30.1
+[1m[92m   Compiling[0m sqlx-macros-core v0.8.6
+[1m[92m   Compiling[0m quick-xml v0.38.4
+[1m[92m   Compiling[0m symbol_table v0.5.0
+[1m[92m   Compiling[0m gurih_ir v0.1.0 (/app/crates/gurih_ir)
+[1m[92m   Compiling[0m reqwest v0.12.28
+[1m[92m   Compiling[0m aws-creds v0.39.1
+[1m[92m   Compiling[0m sqlx-macros v0.8.6
+[1m[92m   Compiling[0m rust-s3 v0.37.1
+[1m[92m   Compiling[0m itertools v0.13.0
+[1m[92m   Compiling[0m sqlx v0.8.6
+[1m[92m   Compiling[0m num v0.4.3
+[1m[92m   Compiling[0m uuid v1.20.0
+[1m[92m   Compiling[0m arrayvec v0.7.6
+[1m[92m   Compiling[0m criterion-plot v0.8.2
+[1m[92m   Compiling[0m kdl v6.5.0
+[1m[92m   Compiling[0m rust_decimal v1.40.0
+[1m[92m   Compiling[0m gurih_runtime v0.1.0 (/app/crates/gurih_runtime)
+[1m[92m   Compiling[0m rayon v1.11.0
+[1m[92m   Compiling[0m tinytemplate v1.2.1
+[1m[92m   Compiling[0m ciborium v0.2.2
+[1m[92m   Compiling[0m clap v4.5.54
+[1m[92m   Compiling[0m gurih_dsl v0.1.0 (/app/crates/gurih_dsl)
+[1m[92m   Compiling[0m gurih_plugins v0.1.0 (/app/crates/gurih_plugins)
+[1m[92m   Compiling[0m criterion v0.8.2
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 19s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/deps/gurih_plugins-5c5a7f96d2203563)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/bench_finance.rs (target/debug/deps/bench_finance-7d681fdb436cdcd8)
+
+running 2 tests
+test bench_reverse_journal ... ok
+test bench_generate_closing_entry ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+[1m[92m     Running[0m tests/bench_finance_party_names.rs (target/debug/deps/bench_finance_party_names-998ab3138682eef6)
+
+running 1 test
+test bench_snapshot_parties ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+[1m[92m     Running[0m tests/finance_balance_check_test.rs (target/debug/deps/finance_balance_check_test-8160fa08f1135197)
+
+running 2 tests
+test test_balanced_journal_via_db_should_pass ... ok
+test test_unbalanced_journal_via_db_should_fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_closing_memory_test.rs (target/debug/deps/finance_closing_memory_test-a5775ac2c21a5f45)
+
+running 1 test
+test test_generate_closing_entry_memory_store ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_closing_test.rs (target/debug/deps/finance_closing_test-514e07fcde7fa216)
+
+running 1 test
+test test_generate_closing_entry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+[1m[92m     Running[0m tests/finance_features_test.rs (target/debug/deps/finance_features_test-571395902be3eb25)
+
+running 4 tests
+test test_query_group_by ... ok
+test test_period_open_configured ... ok
+test test_delete_immutable ... ok
+test test_immutability ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_integrity_test.rs (target/debug/deps/finance_integrity_test-6bc98068b242fddc)
+
+running 2 tests
+test test_allow_account_delete_without_entries ... ok
+test test_prevent_account_delete_in_use ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+[1m[92m     Running[0m tests/finance_logic_test.rs (target/debug/deps/finance_logic_test-68bdc4aa8ab0cfd5)
+
+running 1 test
+test test_balanced_transaction ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_memory_store_test.rs (target/debug/deps/finance_memory_store_test-eb5fcc08535c2eac)
+
+running 1 test
+test test_finance_memory_store_compatibility ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_period_open_memory_test.rs (target/debug/deps/finance_period_open_memory_test-a63ef834324bf0c4)
+
+running 1 test
+test test_finance_period_open_memory_store ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_period_overlap_test.rs (target/debug/deps/finance_period_overlap_test-7ccb3cfca056452e)
+
+running 1 test
+test test_period_overlap_check ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_period_params_test.rs (target/debug/deps/finance_period_params_test-e8808f1e9f2a9bc3)
+
+running 1 test
+test test_period_check_uses_params ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_posting_rule_test.rs (target/debug/deps/finance_posting_rule_test-fd298b2dcbb5fd32)
+
+running 1 test
+test test_posting_rule_execution ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+[1m[92m     Running[0m tests/finance_precision_test.rs (target/debug/deps/finance_precision_test-73d47a458be831bd)
+
+running 2 tests
+test test_decimal_precision_posting ... ok
+test test_tiny_imbalance_should_fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_reverse_test.rs (target/debug/deps/finance_reverse_test-cf15df81831bb5bb)
+
+running 2 tests
+test test_finance_reverse_journal_missing_entry_number ... ok
+test test_finance_reverse_journal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_rules_test.rs (target/debug/deps/finance_rules_test-ecc4bc2fb259b346)
+
+running 1 test
+test test_leaf_account_validation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+[1m[92m     Running[0m tests/finance_snapshot_test.rs (target/debug/deps/finance_snapshot_test-fb4be50cc9021f66)
+
+running 1 test
+test test_snapshot_parties ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/finance_subledger_test.rs (target/debug/deps/finance_subledger_test-faa64ddea1b49e34)
+
+running 1 test
+test test_subledger_validation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[1m[92m     Running[0m tests/hr_kgb_test.rs (target/debug/deps/hr_kgb_test-10c76f70b5832790)
+
+running 3 tests
+test test_kgb_eligibility_fail_time ... ok
+test test_kgb_eligibility_success ... ok
+test test_kgb_eligibility_fail_skp ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1m[92m     Running[0m tests/hr_plugin_custom_effects_test.rs (target/debug/deps/hr_plugin_custom_effects_test-2ec0b61b8452cc97)
+
+running 1 test
+test test_hr_plugin_custom_effects ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1m[92m     Running[0m tests/hr_status_test.rs (target/debug/deps/hr_status_test-6059d82230f69979)
+
+running 2 tests
+test test_employee_status_transition_fail_precondition ... ok
+test test_employee_status_transition ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1m[92m     Running[0m tests/hr_workflow_extended_test.rs (target/debug/deps/hr_workflow_extended_test-e3e1a6bf8abd30c0)
+
+running 1 test
+test test_effective_date_and_rank_eligibility ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1m[92m     Running[0m tests/hr_workflow_test.rs (target/debug/deps/hr_workflow_test-d34a6d16e5288d0e)
+
+running 2 tests
+test test_retirement_min_age ... ok
+test test_hr_workflow_rules ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+[1m[92m     Running[0m tests/siasn_integration_test.rs (target/debug/deps/siasn_integration_test-93450c611c3459ad)
+
+running 1 test
+test test_siasn_integration_workflow ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+[1m[92m   Doc-tests[0m gurih_plugins
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
