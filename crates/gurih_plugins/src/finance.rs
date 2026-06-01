@@ -728,13 +728,13 @@ async fn execute_reconcile_entries(
         .and_then(|v| v.as_str())
         .ok_or_else(|| RuntimeError::ValidationError("Credit line status missing id".to_string()))?;
 
-    let (d_update_res, c_update_res) = futures::join!(
-        ds.update(status_table, d_status_id, Value::Object(d_update)),
-        ds.update(status_table, c_status_id, Value::Object(c_update))
-    );
+    ds.update(status_table, d_status_id, Value::Object(d_update))
+        .await
+        .map_err(RuntimeError::WorkflowError)?;
 
-    d_update_res.map_err(RuntimeError::WorkflowError)?;
-    c_update_res.map_err(RuntimeError::WorkflowError)?;
+    ds.update(status_table, c_status_id, Value::Object(c_update))
+        .await
+        .map_err(RuntimeError::WorkflowError)?;
 
     // 5. Create Reconciliation Record
     let mut rec = serde_json::Map::new();
@@ -1361,8 +1361,7 @@ async fn execute_snapshot_parties(
             }
         }
 
-        // 4. Execute journal line updates in parallel
-        let mut update_futs = Vec::new();
+        // 4. Execute journal line updates sequentially
         for line_arc in &lines {
             let line = line_arc.as_ref();
             let line_id = line.get("id").and_then(|v| v.as_str());
@@ -1376,15 +1375,10 @@ async fn execute_snapshot_parties(
                 if let Some(name) = party_names_cache.get(&(pt.to_string(), pid.to_string())) {
                     let mut update_data = serde_json::Map::new();
                     update_data.insert("party_name".to_string(), Value::String(name.clone()));
-                    update_futs.push(ds.update(table_name, lid, Value::Object(update_data)));
+                    ds.update(table_name, lid, Value::Object(update_data))
+                        .await
+                        .map_err(RuntimeError::WorkflowError)?;
                 }
-            }
-        }
-
-        if !update_futs.is_empty() {
-            let update_results = futures::future::join_all(update_futs).await;
-            for res in update_results {
-                res.map_err(RuntimeError::WorkflowError)?;
             }
         }
     }
