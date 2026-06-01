@@ -1,7 +1,7 @@
 use axum::{
     Router,
     body::Body,
-    extract::{Json, Multipart, Path, Query, State},
+    extract::{Json, Multipart, Path, Query, State, DefaultBodyLimit},
     http::{HeaderMap, Request, StatusCode},
     middleware,
     response::{Html, IntoResponse},
@@ -357,6 +357,10 @@ async fn start_server(
             } else {
                 app = app.layer(middleware::from_fn(security::prod_security_headers));
             }
+
+            // Sentinel: Prevent Memory Exhaustion (OOM) DoS via massive payloads
+            // 10 MB limit for all requests (including file uploads)
+            app = app.layer(DefaultBodyLimit::max(10 * 1024 * 1024));
 
             let mut app = app.with_state(state);
 
