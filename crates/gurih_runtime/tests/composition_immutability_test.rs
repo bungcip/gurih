@@ -104,7 +104,10 @@ fn setup_schema() -> Schema {
             effects: vec![],
         }],
     };
+
     schema.workflows.insert(Symbol::from("ParentWorkflow"), workflow);
+    schema.workflow_by_entity.insert(Symbol::from("Parent"), Symbol::from("ParentWorkflow"));
+
 
     schema
 }
