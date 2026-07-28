@@ -1,1 +1,0 @@
-sed -i 's/pub workflows: HashMap<Symbol, WorkflowSchema>,/pub workflows: HashMap<Symbol, WorkflowSchema>,\n    \/\/ Lookup map for workflow by entity\n    #[serde(skip)]\n    pub workflow_by_entity: HashMap<Symbol, Symbol>,/g' crates/gurih_ir/src/lib.rs
