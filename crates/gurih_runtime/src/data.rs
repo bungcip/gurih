@@ -278,10 +278,7 @@ impl DataEngine {
 
         // Workflow: Set initial state if applicable
         if let Some(wf) = self
-            .schema
-            .workflows
-            .values()
-            .find(|w| w.entity == Symbol::from(entity_name))
+            .schema.get_workflow_for_entity(entity_name)
             && let Some(obj) = data.as_object_mut()
             && !obj.contains_key(wf.field.as_str())
         {
@@ -395,10 +392,7 @@ impl DataEngine {
         for mut record in data {
             // Workflow: Set initial state if applicable
             if let Some(wf) = self
-                .schema
-                .workflows
-                .values()
-                .find(|w| w.entity == Symbol::from(entity_name))
+                .schema.get_workflow_for_entity(entity_name)
                 && let Some(obj) = record.as_object_mut()
                 && !obj.contains_key(wf.field.as_str())
             {
@@ -542,7 +536,7 @@ impl DataEngine {
                     // Fetch Parent
                     if let Some(parent_arc) = self.read(parent_entity_name, pid, ctx).await? {
                         // Check Parent Workflow
-                        let parent_workflow = self.schema.workflows.values().find(|w| w.entity == rel.target_entity);
+                        let parent_workflow = self.schema.get_workflow_for_entity(rel.target_entity.as_str());
 
                         if let Some(pwf) = parent_workflow {
                             let p_state = parent_arc
@@ -588,10 +582,7 @@ impl DataEngine {
 
         // Determine if we need to fetch current record
         let workflow = self
-            .schema
-            .workflows
-            .values()
-            .find(|w| w.entity == Symbol::from(entity_name));
+            .schema.get_workflow_for_entity(entity_name);
 
         let update_event = format!("{}:update", entity_name);
         let update_event_sym = Symbol::from(&update_event);
@@ -823,10 +814,7 @@ impl DataEngine {
 
         // Check Workflow Immutability
         let workflow = self
-            .schema
-            .workflows
-            .values()
-            .find(|w| w.entity == Symbol::from(entity_name));
+            .schema.get_workflow_for_entity(entity_name);
 
         let delete_event = format!("{}:delete", entity_name);
         let delete_event_sym = Symbol::from(&delete_event);

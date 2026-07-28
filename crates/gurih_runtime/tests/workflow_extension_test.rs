@@ -59,7 +59,10 @@ async fn test_workflow_extensions() {
         }],
     };
 
-    schema.workflows.insert(workflow.name, workflow);
+
+    schema.workflows.insert(workflow.name, workflow.clone());
+    schema.workflow_by_entity.insert(workflow.entity, workflow.name);
+
     let engine = WorkflowEngine::new();
 
     // Test Case 1: Fail Min Years

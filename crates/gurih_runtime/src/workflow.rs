@@ -35,10 +35,7 @@ impl WorkflowEngine {
         entity_data: &Value,
     ) -> Result<(), RuntimeError> {
         // Find workflow for entity
-        let workflow = schema
-            .workflows
-            .values()
-            .find(|w| w.entity == Symbol::from(entity_name));
+        let workflow = schema.get_workflow_for_entity(entity_name);
 
         if let Some(wf) = workflow {
             // If staying in same state, it's usually allowed (update other fields)
@@ -117,10 +114,7 @@ impl WorkflowEngine {
         let mut notifications = vec![];
         let mut postings = vec![];
 
-        let workflow = schema
-            .workflows
-            .values()
-            .find(|w| w.entity == Symbol::from(entity_name));
+        let workflow = schema.get_workflow_for_entity(entity_name);
 
         if let Some(wf) = workflow
             && let Some(t) = wf
@@ -172,10 +166,7 @@ impl WorkflowEngine {
     }
 
     pub fn get_initial_state(&self, schema: &Schema, entity_name: &str) -> Option<String> {
-        schema
-            .workflows
-            .values()
-            .find(|w| w.entity == Symbol::from(entity_name))
+        schema.get_workflow_for_entity(entity_name)
             .map(|w| w.initial_state.to_string())
     }
 
@@ -190,10 +181,7 @@ impl WorkflowEngine {
             return None;
         }
 
-        let workflow = schema
-            .workflows
-            .values()
-            .find(|w| w.entity == Symbol::from(entity_name))?;
+        let workflow = schema.get_workflow_for_entity(entity_name)?;
         workflow
             .transitions
             .iter()

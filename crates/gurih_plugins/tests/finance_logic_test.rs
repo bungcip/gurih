@@ -41,10 +41,13 @@ async fn test_balanced_transaction() {
     };
 
     let mut workflows = HashMap::new();
-    workflows.insert(Symbol::from("Journal"), wf);
+    let mut workflow_by_entity = HashMap::new();
+    workflows.insert(Symbol::from("Journal"), wf.clone());
+    workflow_by_entity.insert(wf.entity, Symbol::from("Journal"));
 
     let schema = Schema {
         workflows,
+        workflow_by_entity,
         ..Schema::default()
     };
 

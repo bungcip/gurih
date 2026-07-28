@@ -14,6 +14,9 @@ pub struct Schema {
     pub entities: HashMap<Symbol, EntitySchema>,
     pub tables: HashMap<Symbol, TableSchema>,
     pub workflows: HashMap<Symbol, WorkflowSchema>,
+    // Lookup map for workflow by entity
+    #[serde(skip)]
+    pub workflow_by_entity: HashMap<Symbol, Symbol>,
     pub forms: HashMap<Symbol, FormSchema>,
     pub actions: HashMap<Symbol, ActionLogic>,
     pub permissions: HashMap<Symbol, PermissionSchema>,
@@ -542,6 +545,7 @@ impl Default for Schema {
             entities: HashMap::default(),
             tables: HashMap::default(),
             workflows: HashMap::default(),
+            workflow_by_entity: HashMap::default(),
             forms: HashMap::default(),
             actions: HashMap::default(),
             permissions: HashMap::default(),
@@ -555,6 +559,17 @@ impl Default for Schema {
             queries: HashMap::default(),
             rules: HashMap::default(),
             posting_rules: HashMap::default(),
+        }
+    }
+}
+
+impl Schema {
+    pub fn get_workflow_for_entity(&self, entity_name: &str) -> Option<&WorkflowSchema> {
+        let sym = Symbol::from(entity_name);
+        if let Some(wf_key) = self.workflow_by_entity.get(&sym) {
+            self.workflows.get(wf_key)
+        } else {
+            None
         }
     }
 }

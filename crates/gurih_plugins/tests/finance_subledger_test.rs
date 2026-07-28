@@ -299,7 +299,8 @@ fn create_subledger_schema() -> Schema {
             effects: vec![],
         }],
     };
-    schema.workflows.insert(workflow.name, workflow);
+    schema.workflows.insert(workflow.name, workflow.clone());
+    schema.workflow_by_entity.insert(workflow.entity, workflow.name);
     schema
 }
 

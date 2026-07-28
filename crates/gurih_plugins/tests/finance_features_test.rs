@@ -117,7 +117,8 @@ async fn test_immutability() {
         ],
         transitions: vec![],
     };
-    schema.workflows.insert(workflow.name, workflow);
+    schema.workflows.insert(workflow.name, workflow.clone());
+    schema.workflow_by_entity.insert(workflow.entity, workflow.name);
 
     let datastore = Arc::new(MockDataStore);
     let engine = DataEngine::new(Arc::new(schema), datastore);
@@ -180,7 +181,8 @@ async fn test_delete_immutable() {
         ],
         transitions: vec![],
     };
-    schema.workflows.insert(workflow.name, workflow);
+    schema.workflows.insert(workflow.name, workflow.clone());
+    schema.workflow_by_entity.insert(workflow.entity, workflow.name);
 
     let datastore = Arc::new(MockDataStore);
     let engine = DataEngine::new(Arc::new(schema), datastore);
@@ -245,7 +247,8 @@ async fn test_period_open_configured() {
             effects: vec![],
         }],
     };
-    schema.workflows.insert(wf.name, wf);
+    schema.workflows.insert(wf.name, wf.clone());
+    schema.workflow_by_entity.insert(wf.entity, wf.name);
 
     let res = engine
         .validate_transition(&schema, Some(&datastore), "E", "A", "B", &data)
